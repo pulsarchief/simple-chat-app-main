@@ -38,17 +38,23 @@ export default function RoomPasswordModal(props) {
                     return;
                 }
 
-                // Add user to room's Users collection
+                // First check if user is already in the room
                 const userRef = doc(db, "Rooms", roomName, "Users", uid);
-                await setDoc(userRef, {
-                    joinedAt: serverTimestamp(),
-                    email: auth.currentUser.email
-                });
+                const userDoc = await getDoc(userRef);
 
-                // Update room's user count
-                await updateDoc(roomRef, {
-                    userCount: increment(1)
-                });
+                if (!userDoc.exists()) {
+                    // Add user to room's Users collection
+                    await setDoc(userRef, {
+                        joinedAt: serverTimestamp(),
+                        email: auth.currentUser.email,
+                        userName: auth.currentUser.email || "Anonymous"
+                    });
+
+                    // Update room's user count
+                    await updateDoc(roomRef, {
+                        userCount: increment(1)
+                    });
+                }
 
                 // Clear error and close modal
                 setError("");
