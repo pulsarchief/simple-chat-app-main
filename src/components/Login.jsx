@@ -1,25 +1,42 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { Redirect, withRouter } from "react-router-dom";
 import { auth } from "./../firebaseConfig";
 import {
     signInAnonymously,
-    signInWithPopup,
-    GoogleAuthProvider
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
 } from "firebase/auth";
 import { AuthContext } from "./auth/AuthProvider";
 
 function Login(props) {
-    const handleSignIn = async signInMethod => {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [isSignUp, setIsSignUp] = useState(false);
+    const [error, setError] = useState("");
+
+    const handleSignIn = async e => {
+        e.preventDefault();
+        setError("");
         try {
-            if (signInMethod === "guest") {
-                await signInAnonymously(auth);
-                props.history.push("/");
-            } else if (signInMethod === "google") {
-                const provider = new GoogleAuthProvider();
-                await signInWithPopup(auth, provider);
-                props.history.push("/");
+            if (isSignUp) {
+                await createUserWithEmailAndPassword(auth, email, password);
+            } else {
+                await signInWithEmailAndPassword(auth, email, password);
             }
+            props.history.push("/");
         } catch (error) {
+            setError(error.message);
+            document.getElementById("displayError").style.display = "block";
+            console.error("Auth error:", error);
+        }
+    };
+
+    const handleGuestSignIn = async () => {
+        try {
+            await signInAnonymously(auth);
+            props.history.push("/");
+        } catch (error) {
+            setError(error.message);
             document.getElementById("displayError").style.display = "block";
             console.error("Auth error:", error);
         }
@@ -44,49 +61,57 @@ function Login(props) {
 
                     <hr className="mt-1 mb-3" />
 
-                    <h2 className="font-medium mb-3">Login with</h2>
+                    <h2 className="font-medium mb-3">
+                        {isSignUp ? "Create Account" : "Login"}
+                    </h2>
 
-                    {/* Updated grid to display two buttons */}
-                    <div className="grid grid-cols-1 gap-2 mt-2 overflow-hidden">
+                    <form onSubmit={handleSignIn}>
+                        <div className="mb-3">
+                            <input
+                                type="email"
+                                placeholder="Email"
+                                value={email}
+                                onChange={e => setEmail(e.target.value)}
+                                className="w-full px-3 py-2 border rounded text-gray-700 focus:outline-none focus:border-red-500"
+                                required
+                            />
+                        </div>
+                        <div className="mb-3">
+                            <input
+                                type="password"
+                                placeholder="Password"
+                                value={password}
+                                onChange={e => setPassword(e.target.value)}
+                                className="w-full px-3 py-2 border rounded text-gray-700 focus:outline-none focus:border-red-500"
+                                required
+                            />
+                        </div>
                         <button
-                            type="button"
-                            onClick={() => {
-                                handleSignIn("guest");
-                            }}
-                            className="w-full bg-gray-400 rounded hover:bg-gray-500 text-white font-bold py-2 px-4 focus:outline-none focus:shadow-outline">
-                            Guest
+                            type="submit"
+                            className="w-full bg-red-700 rounded hover:bg-red-800 text-white font-bold py-2 px-4 focus:outline-none focus:shadow-outline">
+                            {isSignUp ? "Sign Up" : "Sign In"}
                         </button>
+                    </form>
 
+                    <div className="mt-3">
                         <button
                             type="button"
-                            onClick={() => {
-                                handleSignIn("google");
-                            }}
-                            className="w-full bg-red-700 rounded hover:bg-red-800 text-white font-bold px-8 py-2 focus:outline-none focus:shadow-outline flex items-center justify-center">
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                x="0px"
-                                y="0px"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 172 172"
-                                className="mr-2">
-                                <g
-                                    fill="none"
-                                    fillRule="nonzero"
-                                    stroke="none"
-                                    strokeWidth="1"
-                                    strokeLinecap="butt"
-                                    strokeLinejoin="miter">
-                                    <path d="M0,172v-172h172v172z"></path>
-                                    <g fill="#ffffff">
-                                        <path d="M89.90583,73.3795v27.38383h39.0225c-5.10267,16.59083 -18.97017,28.466 -39.0225,28.466c-23.87933,0 -43.2365,-19.35717 -43.2365,-43.22933c0,-23.87217 19.35717,-43.22933 43.2365,-43.22933c10.73567,0 20.53967,3.9345 28.1005,10.41317l20.167,-20.167c-12.73517,-11.60283 -29.67717,-18.6835 -48.2675,-18.6835c-39.58867,0 -71.681,32.08517 -71.681,71.66667c0,39.5815 32.09233,71.66667 71.681,71.66667c60.17133,0 73.45117,-56.25833 67.553,-84.194z"></path>
-                                    </g>
-                                </g>
-                            </svg>
-                            Google
+                            onClick={() => setIsSignUp(!isSignUp)}
+                            className="text-sm text-red-600 hover:text-red-800">
+                            {isSignUp
+                                ? "Already have an account? Sign In"
+                                : "Don't have an account? Sign Up"}
                         </button>
                     </div>
+
+                    <hr className="mt-3 mb-3" />
+
+                    <button
+                        type="button"
+                        onClick={handleGuestSignIn}
+                        className="w-full bg-gray-400 rounded hover:bg-gray-500 text-white font-bold py-2 px-4 focus:outline-none focus:shadow-outline">
+                        Continue as Guest
+                    </button>
                 </div>
                 <footer>
                     <p className="text-gray-500 text-center text-sm">
@@ -97,8 +122,7 @@ function Login(props) {
                     <p
                         id="displayError"
                         className="text-center text-xs text-red-800 mt-8 hidden">
-                        An account with different provider already exists with
-                        the same email address.
+                        {error}
                     </p>
                 </footer>
             </div>
