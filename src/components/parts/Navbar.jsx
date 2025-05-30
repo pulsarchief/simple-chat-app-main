@@ -31,22 +31,22 @@ function Navbar(props) {
         <div>
             <Disclosure
                 as="nav"
-                className="bg-gray-900">
+                className="bg-white shadow">
                 {({ open }) => (
                     <>
                         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
                             <div className="relative flex items-center justify-between h-16">
                                 <div className="flex-1 flex items-center ">
                                     <div className="flex-shrink-0 flex items-center">
-                                        <h1 className="block lg:hidden h-8 w-auto text-white text-3xl font-bold">
+                                        <h1 className="block lg:hidden h-8 w-auto text-gray-800 text-3xl font-bold">
                                             Chat
-                                            <span className="text-red-500">
+                                            <span className="text-blue-500">
                                                 Room
                                             </span>
                                         </h1>
-                                        <h1 className="hidden lg:block h-8 w-auto text-white text-3xl font-bold">
+                                        <h1 className="hidden lg:block h-8 w-auto text-gray-800 text-3xl font-bold">
                                             Chat
-                                            <span className="text-red-500">
+                                            <span className="text-blue-500">
                                                 Room
                                             </span>
                                         </h1>
@@ -57,13 +57,13 @@ function Navbar(props) {
                                         // Do not display the create room button if user is in the profile page
                                         !profile ? (
                                             <button
-                                                className="p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
+                                                className="p-1 rounded-full text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-blue-500"
                                                 onClick={() => setOpen(true)}>
                                                 Create Room
                                             </button>
                                         ) : (
                                             <button
-                                                className="p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
+                                                className="p-1 rounded-full text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-blue-500"
                                                 onClick={() => redirectTo("")}>
                                                 Back to Home
                                             </button>
@@ -77,11 +77,11 @@ function Navbar(props) {
                                         {({ open }) => (
                                             <>
                                                 <div>
-                                                    <Menu.Button className="bg-gray-800 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                                                    <Menu.Button className="bg-gray-100 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-blue-500">
                                                         <span className="sr-only">
                                                             Open user menu
                                                         </span>
-                                                        <div className="h-8 w-8 rounded-full bg-gray-500 flex items-center justify-center text-white">
+                                                        <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white">
                                                             {currentUser?.email?.[0].toUpperCase()}
                                                         </div>
                                                     </Menu.Button>

@@ -223,30 +223,30 @@ function Chatroom(props) {
     };
 
     return (
-        <div className="h-screen bg-gray-900">
+        <div className="h-screen bg-gray-50">
             <Navbar />
             <div className="container mx-auto px-4 py-8">
-                <div className="bg-gray-800 rounded-lg shadow-lg p-6">
+                <div className="bg-white rounded-lg shadow-lg p-6">
                     <div className="flex justify-between items-center mb-4">
-                        <h1 className="text-2xl font-bold text-white">
+                        <h1 className="text-2xl font-bold text-gray-800">
                             {roomInfo?.roomName}
                         </h1>
                         <div className="flex gap-2">
                             {roomInfo?.createdBy === currentUser.uid && (
                                 <button
                                     onClick={handleDeleteRoom}
-                                    className="text-red-400 hover:text-red-300">
+                                    className="text-red-600 hover:text-red-700">
                                     Delete Room
                                 </button>
                             )}
                             <button
                                 onClick={() => setOpenInfo(true)}
-                                className="text-gray-400 hover:text-white">
+                                className="text-gray-600 hover:text-gray-900">
                                 Room Info
                             </button>
                         </div>
                     </div>
-                    <div className="h-[calc(100vh-300px)] overflow-y-auto mb-4">
+                    <div className="h-[calc(100vh-300px)] overflow-y-auto mb-4 bg-gray-50 rounded-lg border border-gray-200 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
                         {messages.map(message => (
                             <Message
                                 key={message.id}
@@ -262,7 +262,8 @@ function Chatroom(props) {
                         <input
                             type="text"
                             name="message"
-                            className="flex-1 bg-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            autoComplete="off"
+                            className="flex-1 bg-white text-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-200"
                             placeholder="Type a message..."
                         />
                         <button

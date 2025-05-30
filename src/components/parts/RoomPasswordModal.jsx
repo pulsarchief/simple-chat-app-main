@@ -108,14 +108,14 @@ export default function RoomPasswordModal(props) {
                         leave="ease-in duration-200"
                         leaveFrom="opacity-100 translate-y-0 sm:scale-100"
                         leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
-                        <div className="inline-block align-bottom bg-gray-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg">
+                        <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg">
                             <form onSubmit={handleSubmit}>
-                                <div className="bg-gray-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                                <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
                                     <div className="sm:flex sm:items-start">
                                         <div className="mt-3 sm:mt-0 sm:text-left w-full">
                                             <Dialog.Title
                                                 as="h3"
-                                                className="text-lg leading-6 font-medium text-gray-300">
+                                                className="text-lg leading-6 font-medium text-gray-800">
                                                 Enter Password
                                             </Dialog.Title>
 
@@ -124,13 +124,13 @@ export default function RoomPasswordModal(props) {
                                                     id="password"
                                                     name="password"
                                                     type="password"
-                                                    className="bg-gray-900 rounded p-2 text-white w-full"
+                                                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                                                     placeholder="Password"
                                                     required
                                                 />
                                             </div>
                                             {error && (
-                                                <p className="mt-2 text-sm text-red-500">
+                                                <p className="mt-2 text-sm text-red-600">
                                                     {error}
                                                 </p>
                                             )}
@@ -140,7 +140,7 @@ export default function RoomPasswordModal(props) {
                                 <div className="px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse text-center">
                                     <button
                                         type="submit"
-                                        className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                                        className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
                                         Enter Room
                                     </button>
                                     <button
@@ -148,7 +148,7 @@ export default function RoomPasswordModal(props) {
                                         onClick={() => {
                                             history.push("/dashboard");
                                         }}
-                                        className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                                        className="w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
                                         Back
                                     </button>
                                 </div>

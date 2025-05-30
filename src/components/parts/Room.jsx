@@ -53,14 +53,14 @@ const Room = props => {
     };
 
     return (
-        <div className="grid grid-cols-3 gap-4 border-b border-gray-300 mb-3 text-center text-gray-900 mt-3 pb-2">
+        <div className="grid grid-cols-3 gap-4 border-b border-gray-200 mb-3 text-center text-gray-800 mt-3 pb-2">
             <p className="truncate">{roomQuery.roomName}</p>
             <p className="">{users.length} People</p>
             {error ? (
                 <p className="text-red-500">{error}</p>
             ) : roomQuery.requirePassword ? (
                 <p
-                    className="bg-green-500 hover:bg-green-600 rounded cursor-pointer flex justify-center text-white"
+                    className="bg-blue-500 hover:bg-blue-600 rounded cursor-pointer flex justify-center text-white"
                     onClick={() => history.push(`/chatroom/${roomQuery.id}`)}>
                     <span>
                         <svg
@@ -79,7 +79,7 @@ const Room = props => {
                 </p>
             ) : (
                 <p
-                    className="bg-green-500 hover:bg-green-600 rounded cursor-pointer text-white"
+                    className="bg-blue-500 hover:bg-blue-600 rounded cursor-pointer text-white"
                     onClick={joinRoom}>
                     Join
                 </p>

@@ -62,7 +62,7 @@ function Message(props) {
                                     }}
                                 />
                                 <br />
-                                <small className="float-right text-gray-600">
+                                <small className="float-right text-gray-500">
                                     {userName} - {formatDate(messageTime)}
                                 </small>
                             </div>
@@ -80,13 +80,13 @@ function Message(props) {
                         <div className="flex flex-col space-y-2 text-xs max-w-xs mx-2 order-2 items-start">
                             <div>
                                 <span
-                                    className="px-4 py-2 rounded-lg inline-block max-w-sm break-all rounded-bl-none bg-gray-800 text-gray-100"
+                                    className="px-4 py-2 rounded-lg inline-block max-w-sm break-all rounded-bl-none bg-gray-200 text-gray-800"
                                     dangerouslySetInnerHTML={{
                                         __html: formatMessage(messageText)
                                     }}
                                 />
                                 <br />
-                                <small className="text-gray-600">
+                                <small className="text-gray-500">
                                     {userName} - {formatDate(messageTime)}
                                 </small>
                             </div>

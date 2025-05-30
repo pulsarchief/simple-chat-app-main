@@ -19,22 +19,22 @@ export default function Profile(props) {
     };
 
     return (
-        <div className="min-h-screen bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
             <Navbar
                 currentUser={currentUser}
                 history={props.history}
                 profile={true}
             />
 
-            <div className="max-w-md mx-auto bg-gray-800 rounded-lg shadow-lg p-8">
+            <div className="max-w-md mx-auto bg-white rounded-lg shadow-lg p-8">
                 <div className="text-center">
-                    <div className="h-24 w-24 rounded-full bg-gray-500 flex items-center justify-center text-white text-4xl mx-auto mb-4">
+                    <div className="h-24 w-24 rounded-full bg-blue-500 flex items-center justify-center text-white text-4xl mx-auto mb-4">
                         {currentUser?.email?.[0].toUpperCase()}
                     </div>
-                    <h2 className="text-2xl font-bold text-white mb-2">
+                    <h2 className="text-2xl font-bold text-gray-800 mb-2">
                         {currentUser?.email}
                     </h2>
-                    <p className="text-gray-400 mb-6">
+                    <p className="text-gray-600 mb-6">
                         Member since {currentUser?.metadata.creationTime}
                     </p>
                     <button

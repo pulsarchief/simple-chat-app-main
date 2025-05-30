@@ -84,7 +84,7 @@ function Dashboard(props) {
     console.log("Rendering dashboard with", rooms.length, "rooms");
 
     return (
-        <div className="min-h-screen bg-gray-900">
+        <div className="min-h-screen bg-gray-50">
             <Navbar
                 currentUser={currentUser}
                 history={props.history}
@@ -92,27 +92,27 @@ function Dashboard(props) {
 
             <div className="container mx-auto px-4 py-8">
                 <div className="max-w-4xl mx-auto">
-                    <div className="bg-gray-800 rounded-lg shadow-lg p-6">
-                        <h1 className="text-white text-3xl font-bold mb-6 text-center">
-                            Chat<span className="text-red-500">Rooms</span>
+                    <div className="bg-white rounded-lg shadow-lg p-6">
+                        <h1 className="text-gray-800 text-3xl font-bold mb-6 text-center">
+                            Chat<span className="text-blue-500">Rooms</span>
                         </h1>
 
                         <div className="mb-6">
-                            <label className="block text-white mb-2">
+                            <label className="block text-gray-700 mb-2">
                                 Search Room:
                                 <input
                                     onChange={e =>
                                         setSearchText(e.target.value)
                                     }
                                     placeholder="Search Room"
-                                    className="w-full mt-1 bg-gray-700 text-white p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    className="w-full mt-1 bg-gray-50 text-gray-700 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-200"
                                 />
                             </label>
                         </div>
 
-                        <div className="bg-gray-700 rounded-lg p-4 min-h-[400px] max-h-[600px] overflow-y-auto">
+                        <div className="bg-gray-50 rounded-lg p-4 min-h-[400px] max-h-[600px] overflow-y-auto border border-gray-200">
                             {loading ? (
-                                <div className="text-center text-gray-400">
+                                <div className="text-center text-gray-500">
                                     Loading rooms...
                                 </div>
                             ) : error ? (
@@ -120,7 +120,7 @@ function Dashboard(props) {
                                     {error}
                                 </div>
                             ) : rooms.length < 1 ? (
-                                <div className="text-center text-gray-400">
+                                <div className="text-center text-gray-500">
                                     {searchText
                                         ? "No rooms found matching your search."
                                         : "There are no rooms right now."}
@@ -139,7 +139,7 @@ function Dashboard(props) {
                             )}
                         </div>
 
-                        <div className="mt-4 text-center text-gray-400 text-sm">
+                        <div className="mt-4 text-center text-gray-500 text-sm">
                             Note: Rooms are deleted after 24 hours.
                         </div>
                     </div>

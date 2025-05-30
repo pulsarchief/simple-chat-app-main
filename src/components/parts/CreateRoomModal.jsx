@@ -14,6 +14,9 @@ export default function CreateRoomModal(props) {
     const [requirePassword, setRequirePassword] = useState(false);
     const [roomExistError, setRoomExistError] = useState(false);
     const [error, setError] = useState(null);
+    const [roomName, setRoomName] = useState("");
+    const [roomDescription, setRoomDescription] = useState("");
+    const [password, setPassword] = useState("");
 
     const handleAddRoom = useCallback(
         async event => {
@@ -21,25 +24,23 @@ export default function CreateRoomModal(props) {
             setError(null);
             setRoomExistError(false);
 
-            const { roomName, password, description } = event.target.elements;
-
             if (!currentUserID) {
                 setError("You must be logged in to create a room");
                 return;
             }
 
             try {
-                const roomRef = doc(db, "Rooms", roomName.value);
+                const roomRef = doc(db, "Rooms", roomName);
                 const roomDoc = await getDoc(roomRef);
 
                 if (roomDoc.exists()) {
                     setRoomExistError(true);
                 } else {
                     const roomData = {
-                        roomName: roomName.value,
-                        description: description.value,
+                        roomName: roomName,
+                        description: roomDescription,
                         requirePassword: requirePassword,
-                        password: requirePassword ? password.value : null,
+                        password: requirePassword ? password : null,
                         createdAt: serverTimestamp(),
                         createdBy: currentUserID,
                         latestMessageSent: serverTimestamp()
@@ -51,7 +52,7 @@ export default function CreateRoomModal(props) {
                     const userRef = doc(
                         db,
                         "Rooms",
-                        roomName.value,
+                        roomName,
                         "Users",
                         currentUserID
                     );
@@ -60,7 +61,7 @@ export default function CreateRoomModal(props) {
                     });
 
                     setOpen(false);
-                    history.push("/chatroom/" + roomName.value);
+                    history.push("/chatroom/" + roomName);
                 }
             } catch (error) {
                 console.error("Error creating room:", error);
@@ -69,7 +70,15 @@ export default function CreateRoomModal(props) {
                 );
             }
         },
-        [requirePassword, setOpen, currentUserID, history]
+        [
+            requirePassword,
+            setOpen,
+            currentUserID,
+            history,
+            roomName,
+            roomDescription,
+            password
+        ]
     );
 
     return (
@@ -110,101 +119,113 @@ export default function CreateRoomModal(props) {
                         leave="ease-in duration-200"
                         leaveFrom="opacity-100 translate-y-0 sm:scale-100"
                         leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
-                        <div className="inline-block align-bottom bg-gray-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg">
+                        <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg">
                             <form
                                 className="w-full"
                                 onSubmit={handleAddRoom}>
-                                <div className="bg-gray-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                                <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
                                     <div className="sm:flex sm:items-start">
                                         <div className="mt-3 sm:mt-0 sm:text-left w-full">
                                             <Dialog.Title
                                                 as="h3"
-                                                className="text-lg text-center leading-6 font-medium text-white">
+                                                className="text-lg text-center leading-6 font-medium text-gray-800">
                                                 Create A Room
                                             </Dialog.Title>
 
-                                            <div className="mt-2">
-                                                <label className="text-white font-medium">
-                                                    Room Name:
-                                                    <input
-                                                        type="text"
-                                                        id="roomName"
-                                                        className="rounded p-2 bg-gray-900 text-white w-full"
-                                                        placeholder="Room Name"
-                                                        required
-                                                    />
+                                            <div className="mt-4">
+                                                <label className="block text-gray-700 text-sm font-bold mb-2">
+                                                    Room Name
                                                 </label>
-
-                                                <br />
-                                                <br />
-
-                                                <label className="text-white font-medium">
-                                                    Room Description:
-                                                    <textarea
-                                                        type="text"
-                                                        id="description"
-                                                        className="rounded p-2 bg-gray-900 text-white w-full"
-                                                        placeholder="Room Description"
-                                                        required
-                                                    />
-                                                </label>
-
-                                                <br />
-
-                                                <div className="flex items-center mt-3 mb-2 w-full">
-                                                    <label
-                                                        htmlFor="requirePassword"
-                                                        className="flex items-center cursor-pointer">
-                                                        <div className="relative">
-                                                            <input
-                                                                id="requirePassword"
-                                                                type="checkbox"
-                                                                checked={
-                                                                    requirePassword
-                                                                }
-                                                                onChange={() => {
-                                                                    setRequirePassword(
-                                                                        !requirePassword
-                                                                    );
-                                                                }}
-                                                                className="sr-only"
-                                                            />
-
-                                                            <div className="w-10 h-4 bg-gray-400 rounded-full shadow-inner"></div>
-                                                            <div className="dot absolute w-6 h-6 bg-white rounded-full shadow -left-1 -top-1 transition"></div>
-                                                        </div>
-
-                                                        <div className="ml-3 text-white font-medium">
-                                                            Require Password
-                                                        </div>
-                                                    </label>
-                                                </div>
-
-                                                {requirePassword ? (
-                                                    <label className="text-white font-medium">
-                                                        Password:
-                                                        <input
-                                                            type="password"
-                                                            id="password"
-                                                            className="rounded p-2 bg-gray-900 text-white w-full"
-                                                            placeholder="Password"
-                                                            required
-                                                        />
-                                                    </label>
-                                                ) : null}
+                                                <input
+                                                    type="text"
+                                                    value={roomName}
+                                                    onChange={e =>
+                                                        setRoomName(
+                                                            e.target.value
+                                                        )
+                                                    }
+                                                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                                    placeholder="Room Name"
+                                                    required
+                                                />
                                             </div>
+
+                                            <div className="mt-4">
+                                                <label className="block text-gray-700 text-sm font-bold mb-2">
+                                                    Room Description
+                                                </label>
+                                                <textarea
+                                                    value={roomDescription}
+                                                    onChange={e =>
+                                                        setRoomDescription(
+                                                            e.target.value
+                                                        )
+                                                    }
+                                                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                                    placeholder="Room Description"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="flex items-center mt-3 mb-2 w-full">
+                                                <label
+                                                    htmlFor="requirePassword"
+                                                    className="flex items-center cursor-pointer">
+                                                    <div className="relative">
+                                                        <input
+                                                            id="requirePassword"
+                                                            type="checkbox"
+                                                            checked={
+                                                                requirePassword
+                                                            }
+                                                            onChange={() => {
+                                                                setRequirePassword(
+                                                                    !requirePassword
+                                                                );
+                                                            }}
+                                                            className="sr-only"
+                                                        />
+
+                                                        <div className="w-10 h-4 bg-gray-300 rounded-full shadow-inner"></div>
+                                                        <div className="dot absolute w-6 h-6 bg-white rounded-full shadow -left-1 -top-1 transition"></div>
+                                                    </div>
+                                                    <div className="ml-3 text-gray-700">
+                                                        Require Password
+                                                    </div>
+                                                </label>
+                                            </div>
+
+                                            {requirePassword && (
+                                                <div className="mt-4">
+                                                    <label className="block text-gray-700 text-sm font-bold mb-2">
+                                                        Password
+                                                    </label>
+                                                    <input
+                                                        type="password"
+                                                        value={password}
+                                                        onChange={e =>
+                                                            setPassword(
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                        className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                                        placeholder="Password"
+                                                        required
+                                                    />
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
                                 <div className="px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse text-center">
                                     <button
                                         type="submit"
-                                        className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                                        className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
                                         Create Room
                                     </button>
                                     <button
                                         type="button"
-                                        className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-whitetext-base font-medium bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+                                        className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
                                         onClick={() => setOpen(false)}
                                         ref={cancelButtonRef}>
                                         Cancel
