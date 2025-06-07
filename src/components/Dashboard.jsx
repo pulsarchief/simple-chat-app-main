@@ -84,7 +84,7 @@ function Dashboard(props) {
     console.log("Rendering dashboard with", rooms.length, "rooms");
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
             <Navbar
                 currentUser={currentUser}
                 history={props.history}
@@ -92,38 +92,111 @@ function Dashboard(props) {
 
             <div className="container mx-auto px-4 py-8">
                 <div className="max-w-4xl mx-auto">
-                    <div className="bg-white rounded-lg shadow-lg p-6">
-                        <h1 className="text-gray-800 text-3xl font-bold mb-6 text-center">
-                            Chat<span className="text-blue-500">Rooms</span>
+                    {/* Header Section */}
+                    <div className="text-center mb-8">
+                        <div className="inline-block p-3 rounded-full bg-blue-100 mb-4">
+                            <svg
+                                className="w-8 h-8 text-blue-600"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                                />
+                            </svg>
+                        </div>
+                        <h1 className="text-4xl font-bold text-gray-800 mb-2">
+                            Chat<span className="text-blue-600">Hub</span>
                         </h1>
+                        <p className="text-gray-600">
+                            Join existing rooms or create your own
+                        </p>
+                    </div>
 
-                        <div className="mb-6">
-                            <label className="block text-gray-700 mb-2">
-                                Search Room:
+                    {/* Main Content */}
+                    <div className="bg-white rounded-2xl shadow-xl p-8">
+                        {/* Search Section */}
+                        <div className="mb-8">
+                            <div className="relative">
+                                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg
+                                        className="h-5 w-5 text-gray-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth="2"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                                        />
+                                    </svg>
+                                </div>
                                 <input
                                     onChange={e =>
                                         setSearchText(e.target.value)
                                     }
-                                    placeholder="Search Room"
-                                    className="w-full mt-1 bg-gray-50 text-gray-700 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-200"
+                                    placeholder="Search for rooms..."
+                                    className="w-full pl-10 pr-4 py-3 bg-gray-50 text-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-200 transition duration-200"
                                 />
-                            </label>
+                            </div>
                         </div>
 
-                        <div className="bg-gray-50 rounded-lg p-4 min-h-[400px] max-h-[600px] overflow-y-auto border border-gray-200">
+                        {/* Rooms List */}
+                        <div className="bg-gray-50 rounded-xl p-6 min-h-[400px] max-h-[600px] overflow-y-auto border border-gray-200">
                             {loading ? (
-                                <div className="text-center text-gray-500">
-                                    Loading rooms...
+                                <div className="flex items-center justify-center h-40">
+                                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
                                 </div>
                             ) : error ? (
-                                <div className="text-center text-red-500">
-                                    {error}
+                                <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                                    <div className="flex">
+                                        <div className="flex-shrink-0">
+                                            <svg
+                                                className="h-5 w-5 text-red-500"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth="2"
+                                                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                />
+                                            </svg>
+                                        </div>
+                                        <div className="ml-3">
+                                            <p className="text-sm text-red-700">
+                                                {error}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             ) : rooms.length < 1 ? (
-                                <div className="text-center text-gray-500">
-                                    {searchText
-                                        ? "No rooms found matching your search."
-                                        : "There are no rooms right now."}
+                                <div className="text-center py-12">
+                                    <svg
+                                        className="mx-auto h-12 w-12 text-gray-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth="2"
+                                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                                        />
+                                    </svg>
+                                    <h3 className="mt-2 text-sm font-medium text-gray-900">
+                                        No rooms found
+                                    </h3>
+                                    <p className="mt-1 text-sm text-gray-500">
+                                        {searchText
+                                            ? "No rooms match your search criteria."
+                                            : "Get started by creating a new room."}
+                                    </p>
                                 </div>
                             ) : (
                                 <div className="space-y-4">
@@ -139,8 +212,21 @@ function Dashboard(props) {
                             )}
                         </div>
 
-                        <div className="mt-4 text-center text-gray-500 text-sm">
-                            Note: Rooms are deleted after 24 hours.
+                        {/* Footer Note */}
+                        <div className="mt-6 flex items-center justify-center text-sm text-gray-500">
+                            <svg
+                                className="h-5 w-5 mr-2"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                            </svg>
+                            Rooms are automatically deleted after 24 hours
                         </div>
                     </div>
                 </div>

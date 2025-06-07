@@ -88,56 +88,180 @@ function RoomInfoModal(props) {
                         leave="ease-in duration-200"
                         leaveFrom="opacity-100 translate-y-0 sm:scale-100"
                         leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
-                        <div className="inline-block align-bottom bg-gray-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg">
-                            <div className="bg-gray-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-                                <div className="sm:flex sm:items-start">
-                                    <div className="mt-3 sm:mt-0 sm:text-left">
-                                        <Dialog.Title
-                                            as="h3"
-                                            className="text-lg leading-6 font-medium text-gray-300">
-                                            Room Info
-                                        </Dialog.Title>
+                        <div className="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                            {/* Header */}
+                            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4">
+                                <div className="flex items-center justify-between">
+                                    <Dialog.Title
+                                        as="h3"
+                                        className="text-lg font-semibold text-white flex items-center">
+                                        <svg
+                                            className="h-5 w-5 mr-2"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={2}
+                                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                            />
+                                        </svg>
+                                        Room Information
+                                    </Dialog.Title>
+                                    <button
+                                        onClick={() => setOpenInfo(false)}
+                                        className="text-white/80 hover:text-white transition-colors duration-200">
+                                        <svg
+                                            className="h-5 w-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={2}
+                                                d="M6 18L18 6M6 6l12 12"
+                                            />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
 
-                                        <div className="w-full mt-2">
-                                            <h1 className="text-white font-bold text-2xl">
-                                                {roomName}
-                                            </h1>
-                                            <p className="text-gray-600">
-                                                {roomDescription}
-                                            </p>
+                            {/* Content */}
+                            <div className="px-6 py-4">
+                                <div className="space-y-4">
+                                    {/* Room Name */}
+                                    <div>
+                                        <h2 className="text-2xl font-bold text-gray-900">
+                                            {roomName}
+                                        </h2>
+                                        <p className="mt-1 text-gray-600">
+                                            {roomDescription ||
+                                                "No description provided"}
+                                        </p>
+                                    </div>
+
+                                    {/* Room Info */}
+                                    <div className="bg-gray-50 rounded-lg p-4 space-y-3">
+                                        <div className="flex items-center text-sm text-gray-600">
+                                            <svg
+                                                className="h-5 w-5 mr-2 text-gray-400"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth={2}
+                                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                />
+                                            </svg>
+                                            Messages are automatically deleted
+                                            after 10 minutes
                                         </div>
-
-                                        <hr className="border-gray-700 mt-3" />
-                                        <small className="text-gray-600">
-                                            Note: Messages are deleted after 10
-                                            minutes.
-                                        </small>
+                                        <div className="flex items-center text-sm text-gray-600">
+                                            <svg
+                                                className="h-5 w-5 mr-2 text-gray-400"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth={2}
+                                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                />
+                                            </svg>
+                                            Users will be removed after 15
+                                            minutes of inactivity
+                                        </div>
+                                        <div className="flex items-center text-sm text-gray-600">
+                                            <svg
+                                                className="h-5 w-5 mr-2 text-gray-400"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth={2}
+                                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                />
+                                            </svg>
+                                            Room will be permanently deleted
+                                            after 24 hours
+                                        </div>
+                                        {createdBy === uid && (
+                                            <div className="flex items-center text-sm text-blue-600">
+                                                <svg
+                                                    className="h-5 w-5 mr-2"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    stroke="currentColor">
+                                                    <path
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        strokeWidth={2}
+                                                        d="M5 13l4 4L19 7"
+                                                    />
+                                                </svg>
+                                                You are the room creator
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             </div>
-                            <div className="px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse text-center">
-                                <button
-                                    onClick={handleLeaveRoom}
-                                    type="button"
-                                    className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
-                                    Leave Room
-                                </button>
-                                {createdBy === uid ? (
-                                    <button
-                                        onClick={handleDeleteRoom}
-                                        type="button"
-                                        className="mt-3 w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 text-white bg-whitetext-base font-medium bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
-                                        Delete Room
-                                    </button>
-                                ) : null}
 
-                                <button
-                                    type="button"
-                                    className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-whitetext-base font-medium bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
-                                    onClick={() => setOpenInfo(false)}
-                                    ref={cancelButtonRef}>
-                                    Cancel
-                                </button>
+                            {/* Actions */}
+                            <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                                <div className="flex flex-col sm:flex-row-reverse gap-3">
+                                    <button
+                                        onClick={handleLeaveRoom}
+                                        type="button"
+                                        className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors duration-200">
+                                        <svg
+                                            className="h-5 w-5 mr-2"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={2}
+                                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                                            />
+                                        </svg>
+                                        Leave Room
+                                    </button>
+                                    {createdBy === uid && (
+                                        <button
+                                            onClick={handleDeleteRoom}
+                                            type="button"
+                                            className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors duration-200">
+                                            <svg
+                                                className="h-5 w-5 mr-2"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth={2}
+                                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                                />
+                                            </svg>
+                                            Delete Room
+                                        </button>
+                                    )}
+                                    <button
+                                        type="button"
+                                        className="inline-flex items-center justify-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
+                                        onClick={() => setOpenInfo(false)}
+                                        ref={cancelButtonRef}>
+                                        Cancel
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </Transition.Child>
