@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isRoomCreator(roomId) {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/Rooms/$(roomId)).data.createdBy == request.auth.uid;
+    }
+
+    function isRoomExpired(roomData) {
+      let roomCreationTime = roomData.createdAt;
+      let currentTime = request.time;
+      return currentTime > roomCreationTime + duration.value(24, 'h');
+    }
+    
+    function isMessageExpired(messageData) {
+      let messageTime = messageData.sentAt;
+      let currentTime = request.time;
+      return currentTime > messageTime + duration.value(10, 'm');
+    }
+
+    function isRoomInactive(roomData) {
+      let lastActivity = roomData.latestMessageSent;
+      let currentTime = request.time;
+      return currentTime > lastActivity + duration.value(15, 'm');
+    }
+
+    function isMessageOwner(messageData) {
+      return messageData.sentBy == request.auth.uid;
+    }
+
+    function isUserInRoom(roomId, userId) {
+      return exists(/databases/$(database)/documents/Rooms/$(roomId)/Users/$(userId));
+    }
+
+    // Rooms collection
+    match /Rooms/{roomId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && 
+        request.resource.data.createdBy == request.auth.uid;
+      
+      // Simplified room deletion rules
+      allow delete: if isRoomCreator(roomId) || 
+        (isAuthenticated() && isRoomExpired(resource.data));
+      
+      allow update: if isAuthenticated() && 
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['userCount', 'latestMessage', 'latestMessageSent']);
+      
+      // Users subcollection
+      match /Users/{userId} {
+        allow create, update: if isAuthenticated() && 
+          userId == request.auth.uid;
+        
+        // Simplified user deletion rules
+        allow delete: if isAuthenticated() && (
+          userId == request.auth.uid || 
+          isRoomInactive(get(/databases/$(database)/documents/Rooms/$(roomId)).data)
+        );
+        
+        allow read: if isAuthenticated();
+      }
+      
+      // Conversation subcollection
+      match /Conversation/{messageId} {
+        allow read: if isAuthenticated();
+        allow create: if isAuthenticated() && 
+          request.resource.data.sentBy == request.auth.uid;
+        
+        // Improved message deletion rules
+        allow delete: if isAuthenticated() && (
+          isMessageOwner(resource.data) || 
+          isMessageExpired(resource.data)
+        );
+      }
+    }
+  }
+}

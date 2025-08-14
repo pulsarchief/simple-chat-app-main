@@ -12,7 +12,8 @@ import {
     where,
     getDocs,
     deleteDoc,
-    Timestamp
+    Timestamp,
+    updateDoc
 } from "./firebaseConfig";
 import Login from "./components/Login.jsx";
 import Dashboard from "./components/Dashboard.jsx";
@@ -36,9 +37,49 @@ function App() {
                     where("createdAt", "<", yesterday)
                 );
                 const roomsSnapshot = await getDocs(roomsQuery);
-                roomsSnapshot.forEach(doc => {
-                    deleteDoc(doc.ref);
-                });
+
+                // Process each expired room
+                for (const roomDoc of roomsSnapshot.docs) {
+                    try {
+                        // Delete all messages in the room
+                        const messagesQuery = collection(
+                            db,
+                            "Rooms",
+                            roomDoc.id,
+                            "Conversation"
+                        );
+                        const messagesSnapshot = await getDocs(messagesQuery);
+                        const messageDeletions = messagesSnapshot.docs.map(
+                            doc => deleteDoc(doc.ref)
+                        );
+                        await Promise.all(messageDeletions);
+
+                        // Delete all users in the room
+                        const usersQuery = collection(
+                            db,
+                            "Rooms",
+                            roomDoc.id,
+                            "Users"
+                        );
+                        const usersSnapshot = await getDocs(usersQuery);
+                        const userDeletions = usersSnapshot.docs.map(doc =>
+                            deleteDoc(doc.ref)
+                        );
+                        await Promise.all(userDeletions);
+
+                        // Finally delete the room itself
+                        await deleteDoc(roomDoc.ref);
+
+                        console.log(
+                            `Successfully cleaned up room: ${roomDoc.id}`
+                        );
+                    } catch (error) {
+                        console.error(
+                            `Error cleaning up room ${roomDoc.id}:`,
+                            error
+                        );
+                    }
+                }
 
                 // Delete messages sent after 10 mins
                 const after10Mins = Timestamp.fromMillis(
@@ -65,18 +106,45 @@ function App() {
                     where("latestMessageSent", "<", after15Mins)
                 );
                 const inactiveRoomsSnapshot = await getDocs(inactiveRoomsQuery);
-                inactiveRoomsSnapshot.forEach(async roomDoc => {
-                    const usersQuery = collection(
-                        db,
-                        "Rooms",
-                        roomDoc.id,
-                        "Users"
-                    );
-                    const usersSnapshot = await getDocs(usersQuery);
-                    usersSnapshot.forEach(doc => {
-                        deleteDoc(doc.ref);
-                    });
-                });
+
+                // Process each inactive room
+                for (const roomDoc of inactiveRoomsSnapshot.docs) {
+                    try {
+                        const usersQuery = collection(
+                            db,
+                            "Rooms",
+                            roomDoc.id,
+                            "Users"
+                        );
+                        const usersSnapshot = await getDocs(usersQuery);
+
+                        // Delete all users in parallel
+                        const userDeletions = usersSnapshot.docs.map(doc =>
+                            deleteDoc(doc.ref).catch(error => {
+                                console.error(
+                                    `Error deleting user ${doc.id} from room ${roomDoc.id}:`,
+                                    error
+                                );
+                                return null; // Continue with other deletions even if one fails
+                            })
+                        );
+
+                        await Promise.all(userDeletions);
+                        console.log(
+                            `Successfully cleaned up users from inactive room: ${roomDoc.id}`
+                        );
+
+                        // Update room's user count to 0
+                        await updateDoc(roomDoc.ref, {
+                            userCount: 0
+                        });
+                    } catch (error) {
+                        console.error(
+                            `Error cleaning up users from room ${roomDoc.id}:`,
+                            error
+                        );
+                    }
+                }
             } catch (error) {
                 console.error("Error in cleanup interval:", error);
             }
